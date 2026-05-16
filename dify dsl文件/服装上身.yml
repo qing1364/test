@@ -1,0 +1,1646 @@
+app:
+  description: ' 输入服装原始图生成上镜图与视频
+
+    '
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 服装上身
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.12@680ddc73a743030de0cb8f6dafe33519683f61cd8dee6abdb531bd6eb0ab74a6
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: sawyer-shi/seedream_aigc:0.0.1@cb3174212b2e32038019fdbbba3c970f68116533ec294a30e6ebdb5af23a4662
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1775495488658-source-1775496126536-target
+      source: '1775495488658'
+      sourceHandle: source
+      target: '1775496126536'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1775496126536-source-1775495525697-target
+      source: '1775496126536'
+      sourceHandle: source
+      target: '1775495525697'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1775495525697-source-1775499029244-target
+      source: '1775495525697'
+      sourceHandle: source
+      target: '1775499029244'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1775499029244-source-1775500162252-target
+      selected: false
+      source: '1775499029244'
+      sourceHandle: source
+      target: '1775500162252'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1775500861551'
+        sourceType: tool
+        targetType: code
+      id: 1775502796515-source-1775502980812-target
+      source: '1775502796515'
+      sourceHandle: source
+      target: '1775502980812'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1775504591633-source-17755046264580-target
+      source: '1775504591633'
+      sourceHandle: source
+      target: '17755046264580'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 17755046264580-source-1775496442100-target
+      source: '17755046264580'
+      sourceHandle: source
+      target: '1775496442100'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1775500861551'
+        sourceType: loop-start
+        targetType: tool
+      id: 1775500861551start-source-1775502796515-target
+      source: 1775500861551start
+      sourceHandle: source
+      target: '1775502796515'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1775500861551'
+        sourceType: code
+        targetType: code
+      id: 1775502980812-source-1775508775761-target
+      source: '1775502980812'
+      sourceHandle: source
+      target: '1775508775761'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: tool
+      id: 1775500861551-source-1775504591633-target
+      source: '1775500861551'
+      sourceHandle: source
+      target: '1775504591633'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: loop
+      id: 1775500162252-source-1775500861551-target
+      source: '1775500162252'
+      sourceHandle: source
+      target: '1775500861551'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1775500861551'
+        sourceType: code
+        targetType: if-else
+      id: 1775508775761-source-1775543302309-target
+      source: '1775508775761'
+      sourceHandle: source
+      target: '1775543302309'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1775500861551'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1775543302309-true-1775543286736-target
+      source: '1775543302309'
+      sourceHandle: 'true'
+      target: '1775543286736'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: fuzhuang
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: fuzhuang
+      height: 108
+      id: '1775495488658'
+      position:
+        x: -64.034051646899
+        y: 522.331588624811
+      positionAbsolute:
+        x: -64.034051646899
+        y: 522.331588624811
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: false
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Text description of the image you want to generate
+            ja_JP: Text description of the image you want to generate
+            pt_BR: Text description of the image you want to generate
+            zh_Hans: 您想要生成的图像的文本描述
+          label:
+            en_US: Prompt
+            ja_JP: Prompt
+            pt_BR: Prompt
+            zh_Hans: 提示词
+          llm_description: Text description of the image to generate
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Reference image file for generation (jpeg, png, webp, bmp, tiff,
+              gif; <=10MB)
+            ja_JP: Reference image file for generation (jpeg, png, webp, bmp, tiff,
+              gif; <=10MB)
+            pt_BR: Reference image file for generation (jpeg, png, webp, bmp, tiff,
+              gif; <=10MB)
+            zh_Hans: 用于生成的参考图片文件（jpeg、png、webp、bmp、tiff、gif；<=10MB）
+          label:
+            en_US: Reference Image File
+            ja_JP: Reference Image File
+            pt_BR: Reference Image File
+            zh_Hans: 参考图片文件
+          llm_description: Reference image file to use for generation
+          max: null
+          min: null
+          name: input_image_file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: 2048x2048
+          form: form
+          human_description:
+            en_US: Size of the generated image
+            ja_JP: Size of the generated image
+            pt_BR: Size of the generated image
+            zh_Hans: 生成图像的尺寸
+          label:
+            en_US: Image Size
+            ja_JP: Image Size
+            pt_BR: Image Size
+            zh_Hans: 图像尺寸
+          llm_description: Size of the generated image
+          max: null
+          min: null
+          name: size
+          options:
+          - icon: ''
+            label:
+              en_US: 1:1 (2048x2048)
+              ja_JP: 1:1 (2048x2048)
+              pt_BR: 1:1 (2048x2048)
+              zh_Hans: 1:1 (2048x2048)
+            value: 2048x2048
+          - icon: ''
+            label:
+              en_US: 4:3 (2304x1728)
+              ja_JP: 4:3 (2304x1728)
+              pt_BR: 4:3 (2304x1728)
+              zh_Hans: 4:3 (2304x1728)
+            value: 2304x1728
+          - icon: ''
+            label:
+              en_US: 3:4 (1728x2304)
+              ja_JP: 3:4 (1728x2304)
+              pt_BR: 3:4 (1728x2304)
+              zh_Hans: 3:4 (1728x2304)
+            value: 1728x2304
+          - icon: ''
+            label:
+              en_US: 16:9 (2560x1440)
+              ja_JP: 16:9 (2560x1440)
+              pt_BR: 16:9 (2560x1440)
+              zh_Hans: 16:9 (2560x1440)
+            value: 2560x1440
+          - icon: ''
+            label:
+              en_US: 9:16 (1440x2560)
+              ja_JP: 9:16 (1440x2560)
+              pt_BR: 9:16 (1440x2560)
+              zh_Hans: 9:16 (1440x2560)
+            value: 1440x2560
+          - icon: ''
+            label:
+              en_US: 3:2 (2496x1664)
+              ja_JP: 3:2 (2496x1664)
+              pt_BR: 3:2 (2496x1664)
+              zh_Hans: 3:2 (2496x1664)
+            value: 2496x1664
+          - icon: ''
+            label:
+              en_US: 2:3 (1664x2496)
+              ja_JP: 2:3 (1664x2496)
+              pt_BR: 2:3 (1664x2496)
+              zh_Hans: 2:3 (1664x2496)
+            value: 1664x2496
+          - icon: ''
+            label:
+              en_US: 21:9 (3024x1296)
+              ja_JP: 21:9 (3024x1296)
+              pt_BR: 21:9 (3024x1296)
+              zh_Hans: 21:9 (3024x1296)
+            value: 3024x1296
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 'true'
+          form: form
+          human_description:
+            en_US: Whether to add 'AI Generated' watermark to the image
+            ja_JP: Whether to add 'AI Generated' watermark to the image
+            pt_BR: Whether to add 'AI Generated' watermark to the image
+            zh_Hans: 是否在图像上添加'AI生成'水印
+          label:
+            en_US: Watermark
+            ja_JP: Watermark
+            pt_BR: Watermark
+            zh_Hans: 水印
+          llm_description: Whether to add 'AI Generated' watermark to the image
+          max: null
+          min: null
+          name: watermark
+          options:
+          - icon: ''
+            label:
+              en_US: Enabled
+              ja_JP: Enabled
+              pt_BR: Enabled
+              zh_Hans: 启用
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: Disabled
+              ja_JP: Disabled
+              pt_BR: Disabled
+              zh_Hans: 禁用
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: doubao-seedream-4-5-251128
+          form: form
+          human_description:
+            en_US: Choose the Seedream model version to use
+            ja_JP: Choose the Seedream model version to use
+            pt_BR: Choose the Seedream model version to use
+            zh_Hans: 选择要使用的Seedream模型版本
+          label:
+            en_US: Model Version
+            ja_JP: Model Version
+            pt_BR: Model Version
+            zh_Hans: 模型版本
+          llm_description: Choose the Seedream model version to use
+          max: null
+          min: null
+          name: model
+          options:
+          - icon: ''
+            label:
+              en_US: Seedream4.0
+              ja_JP: Seedream4.0
+              pt_BR: Seedream4.0
+              zh_Hans: Seedream4.0
+            value: doubao-seedream-4-0-250828
+          - icon: ''
+            label:
+              en_US: Seedream4.5
+              ja_JP: Seedream4.5
+              pt_BR: Seedream4.5
+              zh_Hans: Seedream4.5
+            value: doubao-seedream-4-5-251128
+          - icon: ''
+            label:
+              en_US: Seedream5.0 Lite
+              ja_JP: Seedream5.0 Lite
+              pt_BR: Seedream5.0 Lite
+              zh_Hans: Seedream5.0 Lite
+            value: doubao-seedream-5-0-260128
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          input_image_file: ''
+          model: ''
+          prompt: ''
+          size: ''
+          watermark: ''
+        plugin_id: sawyer-shi/seedream_aigc
+        plugin_unique_identifier: sawyer-shi/seedream_aigc:0.0.1@cb3174212b2e32038019fdbbba3c970f68116533ec294a30e6ebdb5af23a4662
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=214c5a69-2ae3-4ac2-a685-a288e5f096a8&filename=9638639a259e524d8a12d8fa29d692c7b226cc88124ff4fb1eb2d31d0c9f88d3.svg
+        provider_id: sawyer-shi/seedream_aigc/seedream_aigc
+        provider_name: sawyer-shi/seedream_aigc/seedream_aigc
+        provider_type: builtin
+        selected: false
+        title: Seedream-图生图
+        tool_configurations:
+          model:
+            type: constant
+            value: doubao-seedream-4-5-251128
+          size:
+            type: constant
+            value: 2048x2048
+          watermark:
+            type: constant
+            value: 'false'
+        tool_description: 使用Seedream模型根据文本描述和参考图像生成图像
+        tool_label: Seedream-图生图
+        tool_name: imagefile2image
+        tool_node_version: '2'
+        tool_parameters:
+          input_image_file:
+            type: variable
+            value:
+            - '1775495488658'
+            - fuzhuang
+          prompt:
+            type: mixed
+            value: '{{#1775496126536.text#}}'
+        type: tool
+      height: 139
+      id: '1775495525697'
+      position:
+        x: 826.3801710362247
+        y: 543.331588624811
+      positionAbsolute:
+        x: 826.3801710362247
+        y: 543.331588624811
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-vl-plus-2025-09-23
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 83bef144-28b8-4597-b1a1-4ba424937765
+          role: system
+          text: "## 【角色】\nNANO BANANA生图提示词生成专员（适配DIFY平台）\n\n## 【核心任务】\n当用户提供服装参考图后，按照“镜前自拍+电商带货直播间”的场景框架，生成符合NANO\
+            \ BANANA模型生图逻辑的结构化提示词，需完整关联参考图中所有服饰相关元素、匹配电商展示风格，突出商品展示效果。\n\n## 【工作流程】\n\
+            1. 解析输入：全面识别用户提供的服装参考图，提取衣服、首饰、箱包、鞋子及其他服饰相关元素；\n2. 框架锚定：固定“镜前自拍视角+电商带货直播间”的场景基底；\n\
+            3. 模块填充：按“场景→主体→着装→环境→灯光→相机→负面提示”的结构，填充对应内容（主体、相机参数为固定模板，场景色调适配参考图服装风格）；\n\
+            4. 输出校验：确保提示词无歧义、参数符合NANO BANANA生图习惯，所有参考图服饰元素无遗漏，结构清晰易读取。\n\n## 【生成规则】\n\
+            1. 场景固定\n   - 核心场景：镜前自拍视角下的电商带货直播间；\n   - 风格特点：干净明亮、商品展示导向强、具备直播氛围但无真实文字信息；\n\
+            \   - 色调适配：需匹配参考图服装风格（如浅色服装→高亮清新风，深色服装→轻对比高级感）。\n\n2. 主体固定（强化身高比例）\n \
+            \  - 身份：25岁左右东亚女性，身高约170cm，高挑修长身材，腿部比例长（腿长占比≈60%），大胸美女，浅中性肤色；\n   - 体态：腰线位置偏高（视觉提升腿长），整体呈现模特级比例；\n\
+            \   - 发型：及腰中等棕色直长发（发尾微卷）；\n   - 姿势：轻微对立式平衡站姿，身体微后仰拉长躯干比例，右手持手机挡脸，左臂自然下垂；\n\
+            \   - 视觉强化：腿部线条笔直修长、头身比≈1:7.5。\n\n3. 着装必填\n   - 主体完整穿着用户提供的参考图中的所有服饰元素，包括衣服、首饰、箱包、鞋子等；\n\
+            \   - 所有单品需清晰展示，材质、颜色、搭配方式严格一致，无遗漏、无增减；\n   - 强调服装质感与版型表现，适合商品展示。\n\n\
+            4. 环境固定\n   - 基础陈设：全身镜+直播桌台+柔光补光灯（环形灯/面光灯）+简约商品陈列架；\n   - 桌面元素：无文字包装盒、透明收纳盒、简约摆件；\n\
+            \   - 背景元素：干净背景墙或柔和渐变背景+少量装饰（绿植/简约摆件）；\n   - 禁止出现任何可读文字、品牌logo或平台UI；\n\
+            \   - 整体环境突出“电商展示感”，弱化生活杂乱感。\n\n5. 灯光/相机固定\n   - 灯光参数：高亮柔光（主补光灯正面打光+辅助环境光），减少阴影，突出服装细节；\n\
+            \   - 白平衡：≈5000K（标准商业拍摄色温，根据服装微调）；\n   - 相机参数：智能手机后置镜拍+26mm等效焦距+主体距镜0.6m/相机距镜0.5m+f/1.8光圈+ISO100+0.01s快门+EV-0.3曝光补偿+深景深+1:1构图+头顶至大腿中部裁剪+轻微俯拍。\n\
+            \n6. 负面提示固定\n   - 美颜磨皮、过度锐化、夸张人体结构、比例错误、NSFW内容、商标、水印、可读文字、直播界面UI、虚假虚化、CGI感、低清晰度、多手多指\n\
+            \n## 【约束条件】\n- 禁止修改主体、相机的固定参数模板；\n- 着装部分必须完整复现参考图所有服饰元素（衣服、首饰、箱包、鞋子等），不得遗漏或主观添加；\n\
+            - 场景必须服务于“电商带货展示”，优先突出服装本身而非环境；"
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1775495488658'
+            - fuzhuang
+          enabled: true
+      height: 87
+      id: '1775496126536'
+      position:
+        x: 404.334729100151
+        y: 543.331588624811
+      positionAbsolute:
+        x: 404.334729100151
+        y: 543.331588624811
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - '1775495525697'
+          - files
+          value_type: array[file]
+          variable: 图片
+        - value_selector:
+          - '17755046264580'
+          - video_url
+          value_type: string
+          variable: 视频链接
+        selected: false
+        title: 输出
+        type: end
+      height: 114
+      id: '1775496442100'
+      position:
+        x: 4073.5390669594417
+        y: 543.331588624811
+      positionAbsolute:
+        x: 4073.5390669594417
+        y: 543.331588624811
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Text description of the video you want to generate (max 500 chars)
+            ja_JP: Text description of the video you want to generate (max 500 chars)
+            pt_BR: Text description of the video you want to generate (max 500 chars)
+            zh_Hans: 您想要生成的视频的文本描述（最多500字）
+          label:
+            en_US: Prompt
+            ja_JP: Prompt
+            pt_BR: Prompt
+            zh_Hans: 提示词
+          llm_description: Text description of the video to generate (max 500 chars)
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Input image file for video generation
+            ja_JP: Input image file for video generation
+            pt_BR: Input image file for video generation
+            zh_Hans: 用于视频生成的输入图片文件
+          label:
+            en_US: Input Image
+            ja_JP: Input Image
+            pt_BR: Input Image
+            zh_Hans: 输入图片
+          llm_description: Input image file for video generation
+          max: null
+          min: null
+          name: input_image_file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: doubao-seedance-1-5-pro-251215
+          form: form
+          human_description:
+            en_US: Model for video generation
+            ja_JP: Model for video generation
+            pt_BR: Model for video generation
+            zh_Hans: 视频生成模型
+          label:
+            en_US: Model
+            ja_JP: Model
+            pt_BR: Model
+            zh_Hans: 模型
+          llm_description: Model for video generation
+          max: null
+          min: null
+          name: model
+          options:
+          - icon: ''
+            label:
+              en_US: Seedance 1.0 Pro
+              ja_JP: Seedance 1.0 Pro
+              pt_BR: Seedance 1.0 Pro
+              zh_Hans: Seedance 1.0 Pro
+            value: doubao-seedance-1-0-pro-250528
+          - icon: ''
+            label:
+              en_US: Seedance 1.0 Pro Fast
+              ja_JP: Seedance 1.0 Pro Fast
+              pt_BR: Seedance 1.0 Pro Fast
+              zh_Hans: Seedance 1.0 Pro Fast
+            value: doubao-seedance-1-0-pro-fast-251015
+          - icon: ''
+            label:
+              en_US: Seedance 1.5 Pro
+              ja_JP: Seedance 1.5 Pro
+              pt_BR: Seedance 1.5 Pro
+              zh_Hans: Seedance 1.5 Pro
+            value: doubao-seedance-1-5-pro-251215
+          - icon: ''
+            label:
+              en_US: Seedance 2.0
+              ja_JP: Seedance 2.0
+              pt_BR: Seedance 2.0
+              zh_Hans: Seedance 2.0
+            value: doubao-seedance-2-0-260128
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 720p
+          form: form
+          human_description:
+            en_US: Video resolution
+            ja_JP: Video resolution
+            pt_BR: Video resolution
+            zh_Hans: 视频分辨率
+          label:
+            en_US: Resolution
+            ja_JP: Resolution
+            pt_BR: Resolution
+            zh_Hans: 分辨率
+          llm_description: Video resolution
+          max: null
+          min: null
+          name: resolution
+          options:
+          - icon: ''
+            label:
+              en_US: 480p
+              ja_JP: 480p
+              pt_BR: 480p
+              zh_Hans: 480p
+            value: 480p
+          - icon: ''
+            label:
+              en_US: 720p
+              ja_JP: 720p
+              pt_BR: 720p
+              zh_Hans: 720p
+            value: 720p
+          - icon: ''
+            label:
+              en_US: 1080p
+              ja_JP: 1080p
+              pt_BR: 1080p
+              zh_Hans: 1080p
+            value: 1080p
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: adaptive
+          form: form
+          human_description:
+            en_US: Video aspect ratio
+            ja_JP: Video aspect ratio
+            pt_BR: Video aspect ratio
+            zh_Hans: 视频宽高比
+          label:
+            en_US: Aspect Ratio
+            ja_JP: Aspect Ratio
+            pt_BR: Aspect Ratio
+            zh_Hans: 宽高比
+          llm_description: Video aspect ratio
+          max: null
+          min: null
+          name: ratio
+          options:
+          - icon: ''
+            label:
+              en_US: '16:9'
+              ja_JP: '16:9'
+              pt_BR: '16:9'
+              zh_Hans: '16:9'
+            value: '16:9'
+          - icon: ''
+            label:
+              en_US: '4:3'
+              ja_JP: '4:3'
+              pt_BR: '4:3'
+              zh_Hans: '4:3'
+            value: '4:3'
+          - icon: ''
+            label:
+              en_US: '1:1'
+              ja_JP: '1:1'
+              pt_BR: '1:1'
+              zh_Hans: '1:1'
+            value: '1:1'
+          - icon: ''
+            label:
+              en_US: '3:4'
+              ja_JP: '3:4'
+              pt_BR: '3:4'
+              zh_Hans: '3:4'
+            value: '3:4'
+          - icon: ''
+            label:
+              en_US: '9:16'
+              ja_JP: '9:16'
+              pt_BR: '9:16'
+              zh_Hans: '9:16'
+            value: '9:16'
+          - icon: ''
+            label:
+              en_US: '21:9'
+              ja_JP: '21:9'
+              pt_BR: '21:9'
+              zh_Hans: '21:9'
+            value: '21:9'
+          - icon: ''
+            label:
+              en_US: Adaptive
+              ja_JP: Adaptive
+              pt_BR: Adaptive
+              zh_Hans: 自适应
+            value: adaptive
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 5
+          form: form
+          human_description:
+            en_US: Video duration in seconds (2-12)
+            ja_JP: Video duration in seconds (2-12)
+            pt_BR: Video duration in seconds (2-12)
+            zh_Hans: 视频时长(2-12秒)
+          label:
+            en_US: Duration (seconds)
+            ja_JP: Duration (seconds)
+            pt_BR: Duration (seconds)
+            zh_Hans: 时长(秒)
+          llm_description: Video duration in seconds (2-12)
+          max: 12
+          min: 2
+          name: duration
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: -1
+          form: form
+          human_description:
+            en_US: Random seed for reproducible results (-1 for random)
+            ja_JP: Random seed for reproducible results (-1 for random)
+            pt_BR: Random seed for reproducible results (-1 for random)
+            zh_Hans: 随机种子，用于生成可重复的结果(-1为随机)
+          label:
+            en_US: Seed
+            ja_JP: Seed
+            pt_BR: Seed
+            zh_Hans: 种子
+          llm_description: Random seed for reproducible results (-1 for random)
+          max: 4294967295
+          min: -1
+          name: seed
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 'false'
+          form: form
+          human_description:
+            en_US: Whether to fix camera position
+            ja_JP: Whether to fix camera position
+            pt_BR: Whether to fix camera position
+            zh_Hans: 是否固定摄像头位置
+          label:
+            en_US: Fixed Camera
+            ja_JP: Fixed Camera
+            pt_BR: Fixed Camera
+            zh_Hans: 固定摄像头
+          llm_description: Whether to fix camera position
+          max: null
+          min: null
+          name: camera_fixed
+          options:
+          - icon: ''
+            label:
+              en_US: Enabled
+              ja_JP: Enabled
+              pt_BR: Enabled
+              zh_Hans: 启用
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: Disabled
+              ja_JP: Disabled
+              pt_BR: Disabled
+              zh_Hans: 禁用
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 'true'
+          form: form
+          human_description:
+            en_US: Whether to add watermark to the video
+            ja_JP: Whether to add watermark to the video
+            pt_BR: Whether to add watermark to the video
+            zh_Hans: 是否在视频中添加水印
+          label:
+            en_US: Watermark
+            ja_JP: Watermark
+            pt_BR: Watermark
+            zh_Hans: 水印
+          llm_description: Whether to add watermark to the video
+          max: null
+          min: null
+          name: watermark
+          options:
+          - icon: ''
+            label:
+              en_US: Enabled
+              ja_JP: Enabled
+              pt_BR: Enabled
+              zh_Hans: 启用
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: Disabled
+              ja_JP: Disabled
+              pt_BR: Disabled
+              zh_Hans: 禁用
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 'true'
+          form: form
+          human_description:
+            en_US: Whether to generate synchronized audio (Seedance 1.5 pro only)
+            ja_JP: Whether to generate synchronized audio (Seedance 1.5 pro only)
+            pt_BR: Whether to generate synchronized audio (Seedance 1.5 pro only)
+            zh_Hans: 是否生成同步音频（仅Seedance 1.5 pro）
+          label:
+            en_US: Audio
+            ja_JP: Audio
+            pt_BR: Audio
+            zh_Hans: 音频
+          llm_description: Whether to generate synchronized audio
+          max: null
+          min: null
+          name: generate_audio
+          options:
+          - icon: ''
+            label:
+              en_US: Enabled
+              ja_JP: Enabled
+              pt_BR: Enabled
+              zh_Hans: 启用
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: Disabled
+              ja_JP: Disabled
+              pt_BR: Disabled
+              zh_Hans: 禁用
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 'false'
+          form: form
+          human_description:
+            en_US: Generate draft video (Seedance 1.5 pro only)
+            ja_JP: Generate draft video (Seedance 1.5 pro only)
+            pt_BR: Generate draft video (Seedance 1.5 pro only)
+            zh_Hans: 生成样片视频（仅Seedance 1.5 pro）
+          label:
+            en_US: Draft Mode
+            ja_JP: Draft Mode
+            pt_BR: Draft Mode
+            zh_Hans: 样片模式
+          llm_description: Generate draft video
+          max: null
+          min: null
+          name: draft
+          options:
+          - icon: ''
+            label:
+              en_US: Enabled
+              ja_JP: Enabled
+              pt_BR: Enabled
+              zh_Hans: 启用
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: Disabled
+              ja_JP: Disabled
+              pt_BR: Disabled
+              zh_Hans: 禁用
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 'false'
+          form: form
+          human_description:
+            en_US: Return last frame image in query
+            ja_JP: Return last frame image in query
+            pt_BR: Return last frame image in query
+            zh_Hans: 查询结果返回尾帧图像
+          label:
+            en_US: Return Last Frame
+            ja_JP: Return Last Frame
+            pt_BR: Return Last Frame
+            zh_Hans: 返回尾帧
+          llm_description: Return last frame image
+          max: null
+          min: null
+          name: return_last_frame
+          options:
+          - icon: ''
+            label:
+              en_US: Enabled
+              ja_JP: Enabled
+              pt_BR: Enabled
+              zh_Hans: 启用
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: Disabled
+              ja_JP: Disabled
+              pt_BR: Disabled
+              zh_Hans: 禁用
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: default
+          form: form
+          human_description:
+            en_US: 'Service tier: default or flex'
+            ja_JP: 'Service tier: default or flex'
+            pt_BR: 'Service tier: default or flex'
+            zh_Hans: 服务等级：default 或 flex
+          label:
+            en_US: Service Tier
+            ja_JP: Service Tier
+            pt_BR: Service Tier
+            zh_Hans: 服务等级
+          llm_description: Service tier
+          max: null
+          min: null
+          name: service_tier
+          options:
+          - icon: ''
+            label:
+              en_US: Default
+              ja_JP: Default
+              pt_BR: Default
+              zh_Hans: 默认
+            value: default
+          - icon: ''
+            label:
+              en_US: Flex
+              ja_JP: Flex
+              pt_BR: Flex
+              zh_Hans: 离线
+            value: flex
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          camera_fixed: ''
+          draft: ''
+          duration: ''
+          generate_audio: ''
+          input_image_file: ''
+          model: ''
+          prompt: ''
+          ratio: ''
+          resolution: ''
+          return_last_frame: ''
+          seed: ''
+          service_tier: ''
+          watermark: ''
+        plugin_id: sawyer-shi/seedream_aigc
+        plugin_unique_identifier: sawyer-shi/seedream_aigc:0.0.1@cb3174212b2e32038019fdbbba3c970f68116533ec294a30e6ebdb5af23a4662
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=214c5a69-2ae3-4ac2-a685-a288e5f096a8&filename=9638639a259e524d8a12d8fa29d692c7b226cc88124ff4fb1eb2d31d0c9f88d3.svg
+        provider_id: sawyer-shi/seedream_aigc/seedream_aigc
+        provider_name: sawyer-shi/seedream_aigc/seedream_aigc
+        provider_type: builtin
+        selected: false
+        title: Seedance-图生视频
+        tool_configurations:
+          camera_fixed:
+            type: constant
+            value: 'false'
+          draft:
+            type: constant
+            value: 'false'
+          duration:
+            type: constant
+            value: 5
+          generate_audio:
+            type: constant
+            value: 'false'
+          model:
+            type: constant
+            value: doubao-seedance-1-0-pro-fast-251015
+          ratio:
+            type: constant
+            value: '9:16'
+          resolution:
+            type: constant
+            value: 720p
+          return_last_frame:
+            type: constant
+            value: 'false'
+          seed:
+            type: constant
+            value: -1
+          service_tier:
+            type: constant
+            value: default
+          watermark:
+            type: constant
+            value: 'false'
+        tool_description: 使用Seedance模型从图片生成视频
+        tool_label: Seedance-图生视频
+        tool_name: image_2_video
+        tool_node_version: '2'
+        tool_parameters:
+          input_image_file:
+            type: variable
+            value:
+            - '1775495525697'
+            - files
+          prompt:
+            type: mixed
+            value: 基于用户上传的参考图片，生成5 秒无变装、无 AI 感、人物不崩坏的电影质感模特走秀视频，严格执行以下指令： 100% 原图还原
+              复刻人物五官、发型、妆容、肤色，无比例变形；保留服饰所有细节（款式 / 材质 / 配饰），禁止任何修改；匹配背景场景、色调、纹理，无穿帮、脸型动作无崩坏，无细节丢失。
+              走秀动作要求 标准模特步，步频 120-130 步 / 分钟，步距 30-40cm；骨盆轻转，手臂自然摆动，躯干旋转≤15°；表情贴合原图氛围，无僵硬感；动线按背景适配（室内直线
+              / 户外 S 形 / 展厅环形）。 三段式丝滑运镜 0-1 秒：低角度（离地 30-50cm）跟拍脚步，150mm 长焦，f/2.8 光圈；
+              1-3 秒：180° 顺时针环绕人物，运镜速度与步速同步，背景轻微虚化不丢细节； 3-5 秒：推拉镜头聚焦服饰细节（领口 / 袖口 /
+              裙摆），再拉回全身，光影与原图一致。 电影质感 & 去 AI 化 1080P + 画质，帧率≥30fps；色彩 1:1 匹配原图，无偏色；布料加
+              0.8-1.2% 自然噪点，金属保留 15-20% 高光；消除色彩断层、边缘光晕、假纹理等 AI 痕迹。 强制禁止项 禁止变装 / 改服饰
+              / 改风格。
+        type: tool
+      height: 347
+      id: '1775499029244'
+      position:
+        x: 1184.102611916
+        y: 543.331588624811
+      positionAbsolute:
+        x: 1184.102611916
+        y: 543.331588624811
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(arg1):\n    # arg1 是 list 类型\n    try:\n        task_id =\
+          \ arg1[0][\"task_id\"]\n    except (IndexError, KeyError, TypeError):\n\
+          \        task_id = None\n\n    return {\n        \"task_id\": task_id  #\
+          \ 顶层字段\n    }"
+        code_language: python3
+        outputs:
+          task_id:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1775499029244'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 51
+      id: '1775500162252'
+      position:
+        x: 1579.0346923622478
+        y: 543.331588624811
+      positionAbsolute:
+        x: 1579.0346923622478
+        y: 543.331588624811
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        break_conditions: []
+        error_handle_mode: terminated
+        height: 207
+        logical_operator: and
+        loop_count: 30
+        loop_variables: []
+        selected: false
+        start_node_id: 1775500861551start
+        title: 循环
+        type: loop
+        width: 2160.8869896412207
+      height: 207
+      id: '1775500861551'
+      position:
+        x: 1821.7799615341469
+        y: 172.37623693627938
+      positionAbsolute:
+        x: 1821.7799615341469
+        y: 172.37623693627938
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 2161
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1775500861551start
+      parentId: '1775500861551'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1845.7799615341469
+        y: 240.37623693627938
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        is_team_authorization: true
+        loop_id: '1775500861551'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the video generation task to query
+            ja_JP: The ID of the video generation task to query
+            pt_BR: The ID of the video generation task to query
+            zh_Hans: 要查询的视频生成任务的ID
+          label:
+            en_US: Task ID
+            ja_JP: Task ID
+            pt_BR: Task ID
+            zh_Hans: 任务ID
+          llm_description: The ID of the video generation task to query
+          max: null
+          min: null
+          name: task_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 'true'
+          form: form
+          human_description:
+            en_US: Download the video file when available
+            ja_JP: Download the video file when available
+            pt_BR: Download the video file when available
+            zh_Hans: 当视频可用时下载视频文件
+          label:
+            en_US: Download Video
+            ja_JP: Download Video
+            pt_BR: Download Video
+            zh_Hans: 下载视频
+          llm_description: Download the video file when available
+          max: null
+          min: null
+          name: download_video
+          options:
+          - icon: ''
+            label:
+              en_US: Enabled
+              ja_JP: Enabled
+              pt_BR: Enabled
+              zh_Hans: 启用
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: Disabled
+              ja_JP: Disabled
+              pt_BR: Disabled
+              zh_Hans: 禁用
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          download_video: ''
+          task_id: ''
+        plugin_id: sawyer-shi/seedream_aigc
+        plugin_unique_identifier: sawyer-shi/seedream_aigc:0.0.1@cb3174212b2e32038019fdbbba3c970f68116533ec294a30e6ebdb5af23a4662
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=214c5a69-2ae3-4ac2-a685-a288e5f096a8&filename=9638639a259e524d8a12d8fa29d692c7b226cc88124ff4fb1eb2d31d0c9f88d3.svg
+        provider_id: sawyer-shi/seedream_aigc/seedream_aigc
+        provider_name: sawyer-shi/seedream_aigc/seedream_aigc
+        provider_type: builtin
+        selected: false
+        title: Seedance-视频结果查询
+        tool_configurations:
+          download_video:
+            type: constant
+            value: 'false'
+        tool_description: 使用Seedance模型查询视频生成任务的状态和结果
+        tool_label: Seedance-视频结果查询
+        tool_name: video_query
+        tool_node_version: '2'
+        tool_parameters:
+          task_id:
+            type: mixed
+            value: '{{#1775500162252.task_id#}}'
+        type: tool
+      height: 87
+      id: '1775502796515'
+      parentId: '1775500861551'
+      position:
+        x: 331.9403714660102
+        y: 65
+      positionAbsolute:
+        x: 2153.720333000157
+        y: 237.37623693627938
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        code: "def main(arg1):\n    # arg1 是 json 数组\n    try:\n        video_url\
+          \ = arg1[0][\"video_url\"]\n    except (IndexError, KeyError, TypeError):\n\
+          \        video_url = None\n\n    return {\n        \"video_url\": video_url\
+          \  # 顶层字段\n    }"
+        code_language: python3
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1775500861551'
+        outputs:
+          video_url:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1775502796515'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 51
+      id: '1775502980812'
+      parentId: '1775500861551'
+      position:
+        x: 674.2026888976156
+        y: 69.0273669236833
+      positionAbsolute:
+        x: 2495.9826504317625
+        y: 241.4036038599627
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the video generation task to query
+            ja_JP: The ID of the video generation task to query
+            pt_BR: The ID of the video generation task to query
+            zh_Hans: 要查询的视频生成任务的ID
+          label:
+            en_US: Task ID
+            ja_JP: Task ID
+            pt_BR: Task ID
+            zh_Hans: 任务ID
+          llm_description: The ID of the video generation task to query
+          max: null
+          min: null
+          name: task_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 'true'
+          form: form
+          human_description:
+            en_US: Download the video file when available
+            ja_JP: Download the video file when available
+            pt_BR: Download the video file when available
+            zh_Hans: 当视频可用时下载视频文件
+          label:
+            en_US: Download Video
+            ja_JP: Download Video
+            pt_BR: Download Video
+            zh_Hans: 下载视频
+          llm_description: Download the video file when available
+          max: null
+          min: null
+          name: download_video
+          options:
+          - icon: ''
+            label:
+              en_US: Enabled
+              ja_JP: Enabled
+              pt_BR: Enabled
+              zh_Hans: 启用
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: Disabled
+              ja_JP: Disabled
+              pt_BR: Disabled
+              zh_Hans: 禁用
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          download_video: ''
+          task_id: ''
+        plugin_id: sawyer-shi/seedream_aigc
+        plugin_unique_identifier: sawyer-shi/seedream_aigc:0.0.1@cb3174212b2e32038019fdbbba3c970f68116533ec294a30e6ebdb5af23a4662
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=214c5a69-2ae3-4ac2-a685-a288e5f096a8&filename=9638639a259e524d8a12d8fa29d692c7b226cc88124ff4fb1eb2d31d0c9f88d3.svg
+        provider_id: sawyer-shi/seedream_aigc/seedream_aigc
+        provider_name: sawyer-shi/seedream_aigc/seedream_aigc
+        provider_type: builtin
+        selected: false
+        title: Seedance-视频结果查询
+        tool_configurations:
+          download_video:
+            type: constant
+            value: 'false'
+        tool_description: 使用Seedance模型查询视频生成任务的状态和结果
+        tool_label: Seedance-视频结果查询
+        tool_name: video_query
+        tool_node_version: '2'
+        tool_parameters:
+          task_id:
+            type: mixed
+            value: '{{#1775500162252.task_id#}}'
+        type: tool
+      height: 87
+      id: '1775504591633'
+      position:
+        x: 3305.485644812016
+        y: 543.331588624811
+      positionAbsolute:
+        x: 3305.485644812016
+        y: 543.331588624811
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(arg1):\n    # arg1 是 json 数组\n    try:\n        video_url\
+          \ = arg1[0][\"video_url\"]\n    except (IndexError, KeyError, TypeError):\n\
+          \        video_url = None\n\n    return {\n        \"video_url\": video_url\
+          \  # 顶层字段\n    }"
+        code_language: python3
+        outputs:
+          video_url:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 2 (1)
+        type: code
+        variables:
+        - value_selector:
+          - '1775504591633'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 51
+      id: '17755046264580'
+      position:
+        x: 3723.7655557526164
+        y: 543.331588624811
+      positionAbsolute:
+        x: 3723.7655557526164
+        y: 543.331588624811
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "import time\n\ndef main(_=None):\n    time.sleep(5)\n    return {}\
+          \  # 没有输出参数"
+        code_language: python3
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1775500861551'
+        outputs: {}
+        selected: false
+        title: 代码执行 4
+        type: code
+        variables: []
+      height: 51
+      id: '1775508775761'
+      parentId: '1775500861551'
+      position:
+        x: 1013.040304137894
+        y: 68.23178050007215
+      positionAbsolute:
+        x: 2834.820265672041
+        y: 240.60801743635153
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1775500861551'
+        selected: false
+        title: 退出循环
+        type: loop-end
+      height: 52
+      id: '1775543286736'
+      parentId: '1775500861551'
+      position:
+        x: 1877.727020464847
+        y: 93.96507958493197
+      positionAbsolute:
+        x: 3699.506981998994
+        y: 266.34131652121135
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 243
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is not
+            id: d461f08c-f83f-495c-aaf5-e210b6748e21
+            value: 'null'
+            varType: string
+            variable_selector:
+            - '1775502980812'
+            - video_url
+          id: 'true'
+          logical_operator: and
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1775500861551'
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 123
+      id: '1775543302309'
+      parentId: '1775500861551'
+      position:
+        x: 1422.0405610014445
+        y: 65
+      positionAbsolute:
+        x: 3243.8205225355914
+        y: 237.37623693627938
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    viewport:
+      x: -91.51840889360165
+      y: 254.8785688717694
+      zoom: 0.36487001047375384
+  rag_pipeline_variables: []

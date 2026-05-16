@@ -1,0 +1,253 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  PLATFORM_ADMIN
+  ORG_ADMIN
+  ORG_MEMBER
+}
+
+enum AssetKind {
+  SOURCE_IMAGE
+  GENERATED_IMAGE
+  GENERATED_VIDEO
+}
+
+enum AssetStatus {
+  PENDING_UPLOAD
+  READY
+  EXPIRED
+  DELETED
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  EXPIRED
+}
+
+enum WorkflowType {
+  CLOTHING_TRY_ON
+}
+
+enum QuotaEventType {
+  RESERVE
+  RELEASE
+  CONSUME
+  ADJUST
+}
+
+enum AgentMessageRole {
+  USER
+  ASSISTANT
+}
+
+enum AgentMessageStatus {
+  SENT
+  FAILED
+}
+
+model Organization {
+  id              String          @id @default(cuid())
+  name            String
+  slug            String          @unique
+  planName        String          @default("starter")
+  monthlyImageCap Int             @default(100)
+  monthlyVideoCap Int             @default(100)
+  maxConcurrent   Int             @default(2)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  members         Membership[]
+  assets          Asset[]
+  jobs            GenerationJob[]
+  conversations   AgentConversation[]
+  agentMessages   AgentMessage[]
+  quotaUsage      QuotaUsage[]
+  quotaEvents     QuotaEvent[]
+  auditLogs       AuditLog[]
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  memberships  Membership[]
+  sessions     Session[]
+  jobs         GenerationJob[]
+  conversations AgentConversation[]
+  agentMessages  AgentMessage[]
+  auditLogs    AuditLog[]
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  organizationId String
+  userId         String
+  role           UserRole
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Asset {
+  id             String          @id @default(cuid())
+  organizationId String
+  createdById    String?
+  jobId          String?
+  kind           AssetKind
+  status         AssetStatus     @default(PENDING_UPLOAD)
+  fileName       String
+  contentType    String
+  byteSize       Int
+  storageKey     String
+  publicUrl      String?
+  expiresAt      DateTime
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sourceForJobs  GenerationJob[] @relation("SourceAsset")
+  job            GenerationJob?  @relation(fields: [jobId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@index([jobId])
+}
+
+model GenerationJob {
+  id              String          @id @default(cuid())
+  organizationId  String
+  createdById     String
+  sourceAssetId   String
+  workflowType    WorkflowType    @default(CLOTHING_TRY_ON)
+  workflowVersion String
+  status          JobStatus       @default(QUEUED)
+  difyTaskId      String?
+  difyRunId       String?
+  generatedImage  String?
+  videoUrl        String?
+  errorCode       String?
+  errorMessage    String?
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  organization    Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy       User            @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  sourceAsset     Asset           @relation("SourceAsset", fields: [sourceAssetId], references: [id], onDelete: Restrict)
+  resultAssets    Asset[]
+  quotaEvents     QuotaEvent[]
+
+  @@index([organizationId, createdAt])
+  @@index([status])
+}
+
+model AgentConversation {
+  id                 String         @id @default(cuid())
+  organizationId     String
+  createdById        String
+  agentId            String
+  title              String
+  difyConversationId String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  organization       Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy          User           @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  messages           AgentMessage[]
+
+  @@index([organizationId, agentId, updatedAt])
+  @@index([createdById])
+}
+
+model AgentMessage {
+  id                 String              @id @default(cuid())
+  organizationId     String
+  conversationId     String
+  createdById        String
+  agentId            String
+  role               AgentMessageRole
+  status             AgentMessageStatus  @default(SENT)
+  content            String
+  difyMessageId      String?
+  difyTaskId         String?
+  difyConversationId String?
+  metadata           Json?
+  errorMessage       String?
+  createdAt          DateTime            @default(now())
+  organization       Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  conversation       AgentConversation   @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  createdBy          User                @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, agentId, createdAt])
+  @@index([conversationId, createdAt])
+  @@index([createdById])
+}
+
+model QuotaUsage {
+  id             String       @id @default(cuid())
+  organizationId String
+  period         String
+  usedImages     Int          @default(0)
+  usedVideos     Int          @default(0)
+  reservedImages Int          @default(0)
+  reservedVideos Int          @default(0)
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, period])
+}
+
+model QuotaEvent {
+  id             String         @id @default(cuid())
+  organizationId String
+  jobId          String?
+  type           QuotaEventType
+  imageDelta     Int            @default(0)
+  videoDelta     Int            @default(0)
+  note           String?
+  createdAt      DateTime       @default(now())
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  job            GenerationJob? @relation(fields: [jobId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@index([jobId])
+}
+
+model AuditLog {
+  id             String       @id @default(cuid())
+  organizationId String?
+  actorUserId    String?
+  action         String
+  targetType     String
+  targetId       String?
+  metadata       Json?
+  createdAt      DateTime     @default(now())
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  actor          User?         @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@index([actorUserId])
+}

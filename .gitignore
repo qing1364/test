@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.env.local
+dist
+dev-server.log
+worker.log
+cookies.txt
+tsconfig.tsbuildinfo
+storage/uploads/*
+!storage/uploads/.gitkeep
